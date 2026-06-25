@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/jpg" href="../plogo.png"/>
+
+    <title>Commercial Contracts</title>
+    <link rel="stylesheet" type="text/css" href="../assets/css/style.css" />
+
+    <style>
+        :root {
+            --text-pri: #262264;
+            --accent-color: #262264;
+            --primary-color: #fff;
+            --secondary-color: #d9d9d9;
+          
+ 
+
+
+  --font-garamond: "Garamond";
+  --font-copperplate: "Copperplate Gothic Std";
+  --font-garet: "Garet";
+  --font-open-sauce: "Open Sauce Sans";
+  --font-brushlie-demo: "brushlie demo";
+
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Navigation Styles */
+        .navbar-container {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-logo img {
+            height: 50px;
+        }
+
+        .nav-items {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-items li a {
+            text-decoration: none;
+            color: var(--text-pri);
+            font-size: 1.1rem;
+        }
+
+        #menu-open-btn, #menu-close-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .sidebar {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: -300px;
+            width: 300px;
+            height: 100vh;
+            background: white;
+            padding: 2rem;
+            transition: right 0.3s ease;
+            z-index: 2000;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            padding: 6rem 2rem 2rem;
+            min-height: 100vh;
+            background: #f5f5f5;
+        }
+        .title {
+            color: #262264;
+            font-family: var(--font-copperplate);
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: left;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1;
+        }
+
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .project-card-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .project-card {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            background: transparent;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0);
+            backdrop-filter: blur(5px);
+        }
+
+        .project-image {
+            border-radius: 5%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-title {
+            text-align: left;
+            font-size: 1.2rem;
+            color: var(--text-pri);
+            font-weight: 500;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            width: 90%;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            border-radius: 8px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close-button {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--text-pri);
+        }
+
+        /* Modal Content Styles */
+        .project-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .project-header img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .project-header-info {
+            flex-grow: 1;
+        }
+
+        .project-header-info h2 {
+            font-size: 2.5rem;
+            color: var(--text-pri);
+            margin-bottom: 2.5rem;
+            font-weight: bold;
+        }
+
+        .project-header-info p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+
+        .project-header-info ul {
+            list-style-type: disc;
+            padding-left: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .project-header-info li {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .photo-gallery {
+            margin-top: 3rem;
+            border-top: 2px solid #eee;
+            padding-top: 3rem;
+        }
+
+        .photo-gallery h3 {
+            font-size: 1.8rem;
+            color: var(--text-pri);
+            margin-bottom: 2rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            padding-bottom: 75%;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .gallery-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .media-floating-image {
+          width: 110px; /* Adjust to match visual size */
+          height: auto;
+          animation: wiggle 3s infinite ease-in-out, float 6s infinite ease-in-out;
+        }
+        .media-floating-image1 {
+          width: 110px; /* Adjust to match visual size */
+          height: auto;
+          animation: wiggle 3s infinite ease-in-out, float 6s infinite ease-in-out;
+        }
+                @media (max-width: 1200px) {
+            .project-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 1025px) {
+  .media-floating-image {
+   
+    display: none;
+  }
+ 
+}
+
+        @media (max-width: 768px) {
+            .nav-items {
+                display: none;
+            }
+             .media-floating-image {
+                display: none;
+  }
+
+            #menu-open-btn {
+                display: block;
+            }
+
+            .sidebar {
+                display: block;
+            }
+
+            .sidebar .nav-items {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar-container">
+          <div class="container">
+            <a href="../default.html" class="site-logo">
+              <img
+                src="../assets/images/site-logo.svg"
+                alt="Polk Associates logo"
+              />
+            </a>
+  
+            <ul class="nav-items">
+              <li>
+                <a
+                  href="../default.html#our-mission-section"
+                  class="nav-item"
+                  aria-label="Mission"
+                  >Mission & Vision</a
+                >
+              </li>
+              <li>
+                <a href="../default.html#valuesContainer" class="nav-item" aria-label="Culture"
+                  >Values</a
+                >
+              </li>
+              <li>
+                <a href="../default.html#founder-section" class="nav-item" aria-label="Culture"
+                  >Culture</a
+                >
+              </li>
+              <li>
+                <a
+                  href="../default.html#our-story-section"
+                  class="nav-item"
+                  aria-label="Our Story"
+                  >Our Story</a
+                >
+              </li>
+              <li>
+                <a href="../default.html#our-work-section" class="nav-item" aria-label="Our Work"
+                  >Our Work</a
+                >
+              </li>
+              <li>
+                <a href="../Facillities managment/facilities.html" class="nav-item" aria-label="Our Work"
+                  >Facilities</a
+                >
+              </li>
+              <li>
+                <a href="../media.html" class="nav-item media-item12" aria-label="Media"
+                  >Media</a
+                >
+                   <a href="award/index.html" style="display: inline-block;">
+    <img src="../Reggie Polk 2025 Award Logo Gradient.png" alt="Award Logo" class="media-floating-image" />
+ </a>
+              </li>
+            </ul>
+            <button id="menu-open-btn" type="button">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M13 18H20M4 6H20H4ZM4 12H20H4Z"
+                  stroke="#40E0D0"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </nav>
+        <!-- navbar start -->
+  
+        <!-- sidebar section start -->
+        <div class="sidebar">
+          <button id="menu-close-btn" type="button">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M6 6L18 18M6 18L18 6L6 18Z"
+                stroke="#3F3F46"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <ul class="nav-items">
+            <li>
+              <a href="../default.html#our-mission-section" class="nav-item" aria-label="Mission"
+                >Mission & Vision</a
+              >
+            </li>
+            <li>
+              <a href="../default.html#valuesContainer" class="nav-item" aria-label="Culture"
+                >Values</a
+              >
+            </li>
+            <li>
+              <a href="../default.html#founder-section" class="nav-item" aria-label="Culture"
+                >Culture</a
+              >
+            </li>
+            <li>
+              <a href="../default.html#our-story-section" class="nav-item" aria-label="Our Story"
+                >Our Story</a
+              >
+            </li>
+            <li>
+              <a href="../default.html#our-work-section" class="nav-item" aria-label="Our Work"
+                >Our Work</a
+              >
+            </li>
+            <li>
+              <a href="../Facillities managment/facilities.html" class="nav-item" aria-label="Our Work"
+                >Facilities</a
+              >
+            </li>
+  
+            <li>
+              <a href="../media.html" class="nav-item" aria-label="Media">Media</a>
+            </li>
+          </ul>
+             <a href="award/index.html" style="display: inline-block;">
+    <img src="../Reggie Polk 2025 Award Logo Gradient.png" alt="Award Logo" class="media-floating-image1" />
+ </a>
+        </div>
+      </header>
+
+    <main class="main-content">
+        <h1 class="title">
+            Commercial Contracts
+        </h1>
+        <div class="project-grid" id="projectGrid"></div>
+    </main>
+
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <button class="close-button" onclick="closeModal()">&times;</button>
+            <div id="projectDetails" class="project-details"></div>
+        </div>
+    </div>
+
+    <script>
+        const projects = [
+            {
+                id: 'tj',
+                title: 'Trader Joes Grocery Store',
+                image: 'commercial/trader.png',
+                details: `
+                    <p>Polk & Associates Construction, Inc. is honored to serve as the Preferred Contractor for Trader Joe’s locations in Huntsville, Alabama, Harlem, New York, and Atlanta (Sandy Springs), Georgia. These projects exemplify our commitment to excellence and our expertise in constructing and maintaining high-traffic commercial spaces. For each Trader Joe’s location, we delivered efficient, high-quality workmanship while ensuring minimal disruption to store operations and the customer experience.
+</p>
+                    
+                `,
+                photos: [
+                    'trader/joe1.jpg',
+                    'trader/joe2.jpg',
+                    'trader/joe3.jpg',
+                    'trader/joe4.jpg',
+                    'trader/joe5.jpg',
+                    'trader/joe6.jpg',
+                    'trader/joe7.jpg',
+                    'trader/joe8.jpg',
+                    'trader/joe9.jpg',
+                    'trader/joe10.jpg',
+
+                ]
+            },
+            {
+                id: 'bna',
+                title: 'BNA Airport Expansion',
+                image: 'commercial/States we serve (2).png',
+                details: `
+                    <p>Polk & Associates was proud to be a Trade Partner with Hensel Phelps on the $292 million Concourse D and Terminal Wings Expansion project at Nashville International Airport. This significant endeavor celebrated the successful opening of 302,400 square feet of new airport facilities, including an impressive 115,000-square-foot Concourse D. The concourse featured six new domestic aircraft gates, captivating public art installations, and a range of traveler amenities designed to enhance the passenger experience.</p>
+
+                `,
+                photos: [
+                    'bna/bna1.jpg',
+                    'bna/bna2.jpg',
+                    'bna/bna3.jpg',
+                    'bna/bna4.jpg',
+                    'bna/bna5.jpg',
+                    'bna/bna6.jpg',
+                    'bna/bna7.jpg',
+                    
+                    'bna/bna9.jpg'
+                ]
+            },
+            {
+                id: 'titanhouse',
+                title: 'Titan House Experience',
+                image: 'commercial/titan.png',
+                details: `
+                    <p>This 11,400 SF historic building, located in the heart of Germantown, North Nashville, underwent a tenant improvement to cater to the needs of the Tennessee Titans. The project was meticulously designed and executed by Kiskaddon + Architects, PLC.  Key features included custom-tailored areas to accommodate operational needs, realistic suite simulations to enhance the customer experience, and comfortable and inviting spaces designed for relaxation and informal gatherings.
+
+The decor prominently features Tennessee Titans memorabilia, artfully displayed to celebrate and highlight the team’s journey and achievements. The design elements not only reflect the team’s rich history but also inspire pride and loyalty among the staff and visitors.
+This project captures the essence of the Tennessee Titans' spirit while providing functional and aesthetically pleasing spaces.
+</p>
+                    
+                `,
+                photos: [
+                    'titanh/titanh1.jpeg',
+                    'titanh/titanh2.jpeg',
+                    'titanh/titanh3.jpeg',
+                    'titanh/titanh4.jpeg',
+                    'titanh/titanh5.jpeg',
+                    'titanh/titanh6.jpeg',
+                    'titanh/titanh7.jpeg'
+                    
+                ]
+            },
+
+            {
+                id: 'casa',
+                title: 'CASA Nashville',
+                image: 'commercial/contact.jpg',
+                details: `
+                    <p>Polk & Associates was honored to contribute to the Casa Nashville project, delivering a thoughtfully designed space that fosters community engagement and enhances residents’ daily lives. With a focus on safety, durability, and functionality, our team worked diligently to create a welcoming environment where families and individuals can connect and thrive.
+
+
+</p>
+                    
+                `,
+                photos: [
+                    'casa/casa1.jpg',
+                    'casa/casa2.jpg',
+                    'casa/casa3.jpg',
+                    'casa/casa4.jpg',
+                    'casa/casa5.jpg',
+                    'casa/casa6.jpg',
+                    'casa/casa7.jpg',
+                    'casa/casa8.jpg',
+                    'casa/casa9.jpg'
+                ]
+            },
+
+            {
+                id: 'eastbank',
+                title: 'Eastbank Development',
+                image: 'commercial/eastbank.jpeg',
+                details: `
+                    <p>Polk & Associates is proud to contribute to the upcoming Eastbank Development project in Nashville, TN, a transformative initiative aimed at revitalizing the city’s riverfront area. The Eastbank Development combines residential, commercial, and public spaces, reshaping Nashville’s urban landscape while fostering community engagement and economic growth. This project’s vision centers on creating a dynamic and accessible environment for both residents and visitors, enhancing connectivity and sustainable urban living.
+
+
+
+
+</p>
+                    
+                `,
+                photos: [
+                    'east/hi.png',
+                    'east/hi1.png',
+                    'east/hi2.png',
+                    'east/hi3.png'
+                ]
+            },
+            {
+                id: 'davenport',
+                title: 'Davenport Amenity Center',
+                image: 'commercial/Davenport Amenity Center.jpg',
+                details: `
+                    <p>Polk & Associates was proud to be a part of the Davenport Amenity Center project in Nashville, TN, creating a space designed to enrich the local community and enhance residents’ quality of life. Our team ensured that the center’s design and construction met the highest standards of safety, durability, and functionality, making the Davenport Amenity Center a welcoming hub for families and individuals alike. 
+
+
+
+
+</p>
+                    
+                `,
+                photos: [
+                    
+                    'daven/daven2.jpg',
+                    'daven/daven1.jpg',
+                    'daven/daven4.jpg',
+                    
+                    
+                    
+                    'daven/daven6.jpg',
+                    'daven/daven7.jpg',
+                    'daven/daven8.jpg',
+                    'daven/daven9.jpg',
+                    'daven/daven10.jpg'
+
+                ]
+            },
+            {
+                id: 'net',
+                title: 'Installation of Active Net Barriers',
+                image: 'commercial/States we serve (5).png',
+                details: `
+                    <p>Polk & Associates was entrusted with the critical task of installing Active Net Barriers in San Antonio, Texas, as part of a strategic initiative to enhance the safety and security of our troops. This project aimed to fortify military facilities with cutting-edge protective barriers designed to withstand and mitigate external threats, thereby safeguarding personnel and infrastructure.
+
+
+
+</p>
+                    
+                `,
+                photos: [
+                    'net/net1.jpg',
+                    'net/net2.jpg',
+                    'net/net3.jpg',
+                    'net/net4.jpg',
+                    'net/net5.jpg',
+                ]
+            },
+            {
+                id: 'northeast',
+                title: 'Northeast State Community College',
+                image: 'commercial/Northeast State 19.jpg',
+                details: `
+                    <p>Polk & Associates had the privilege of partnering with Messer to complete the  Northeast State Community College Expansion in Blountville, Tennessee, to enhance its campus facilities. This project focused on creating a supportive, modernized learning environment that reflects the college’s dedication to academic excellence and student success. Our team undertook various construction and renovation tasks to improve classrooms, common areas, and specialized facilities, ensuring they met both functional and aesthetic goals.
+
+
+
+
+</p>
+                    
+                `,
+                photos: [
+                    'north/north1.jpg',
+                    'north/north2.jpg',
+                    'north/north3.jpg',
+                    'north/north4.jpg',
+                    'north/north5.jpg',
+                    'north/north6.jpg',
+                    'north/north7.jpg',
+                    'north/north8.jpg',
+                ]
+            },
+            
+        ];
+
+        function createProjectCards() {
+            const grid = document.getElementById('projectGrid');
+            projects.forEach(project => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'project-card-wrapper';
+                
+                const card = document.createElement('div');
+                card.className = 'project-card';
+                card.innerHTML = `
+                    <div class="project-content">
+                        <img src="${project.image}" alt="${project.title}" class="project-image">
+                    </div>
+                `;
+                card.onclick = () => showProjectDetails(project);
+                
+                const title = document.createElement('h3');
+                title.className = 'project-title';
+                title.textContent = project.title;
+                
+                wrapper.appendChild(card);
+                wrapper.appendChild(title);
+                grid.appendChild(wrapper);
+            });
+        }
+
+        function showProjectDetails(project) {
+            const modal = document.getElementById('projectModal');
+            const details = document.getElementById('projectDetails');
+            details.innerHTML = `
+                <div class="project-header">
+                    <img src="${project.image}" alt="${project.title}">
+                    <div class="project-header-info">
+                        <h2>${project.title}</h2>
+                        <div class="project-details-content">
+                            ${project.details}
+                        </div>
+                    </div>
+                </div>
+                <div class="photo-gallery">
+                    <h3>Project Gallery</h3>
+                    <div class="gallery-grid">
+                        ${project.photos.map(photo => `
+                            <div class="gallery-item">
+                                <img src="${photo}" alt="Project photo">
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('projectModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Mobile menu functionality
+        document.getElementById('menu-open-btn').addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.add('active');
+        });
+
+        document.getElementById('menu-close-btn').addEventListener('click', () => {
+            document.querySelector('.sidebar').classList.remove('active');
+        });
+
+        document.addEventListener('DOMContentLoaded', createProjectCards);
+    </script>
+</body>
+</html>
